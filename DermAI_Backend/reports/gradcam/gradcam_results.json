@@ -1,0 +1,230 @@
+{
+  "model_version": "DermAI-EfficientNetB0-v1",
+  "target_layer": "efficientnetb0/top_activation (final Conv2D+BN+Swish feature map, 7x7x1280)",
+  "images_evaluated": 6,
+  "combined_grid": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\reports\\gradcam\\gradcam_summary_grid.png",
+  "results": [
+    {
+      "true_class": "ACK",
+      "image_name": "PAT_1545_1867_547.png",
+      "image_path": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\sample_images\\ACK\\PAT_1545_1867_547.png",
+      "original_dimensions": [
+        640,
+        640
+      ],
+      "original_mode": "RGB",
+      "model_version": "DermAI-EfficientNetB0-v1",
+      "predicted_class": "ACK",
+      "confidence_percent": 60.38,
+      "top_3_predictions": [
+        {
+          "rank": 1,
+          "class_name": "ACK",
+          "score": 0.6038,
+          "percentage": 60.38
+        },
+        {
+          "rank": 2,
+          "class_name": "SCC",
+          "score": 0.1636,
+          "percentage": 16.36
+        },
+        {
+          "rank": 3,
+          "class_name": "BCC",
+          "score": 0.1539,
+          "percentage": 15.39
+        }
+      ],
+      "gradcam_target_layer": "efficientnetb0/top_activation (final Conv2D+BN+Swish feature map, 7x7x1280)",
+      "cam_max_raw": 0.104468,
+      "is_blank_cam": false,
+      "output_figure": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\reports\\gradcam\\gradcam_ACK_PAT_1545_1867_547.png"
+    },
+    {
+      "true_class": "BCC",
+      "image_name": "PAT_46_881_939.png",
+      "image_path": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\sample_images\\BCC\\PAT_46_881_939.png",
+      "original_dimensions": [
+        1325,
+        1325
+      ],
+      "original_mode": "RGBA",
+      "model_version": "DermAI-EfficientNetB0-v1",
+      "predicted_class": "ACK",
+      "confidence_percent": 45.61,
+      "top_3_predictions": [
+        {
+          "rank": 1,
+          "class_name": "ACK",
+          "score": 0.4561,
+          "percentage": 45.61
+        },
+        {
+          "rank": 2,
+          "class_name": "SCC",
+          "score": 0.2794,
+          "percentage": 27.94
+        },
+        {
+          "rank": 3,
+          "class_name": "BCC",
+          "score": 0.2388,
+          "percentage": 23.88
+        }
+      ],
+      "gradcam_target_layer": "efficientnetb0/top_activation (final Conv2D+BN+Swish feature map, 7x7x1280)",
+      "cam_max_raw": 0.125005,
+      "is_blank_cam": false,
+      "output_figure": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\reports\\gradcam\\gradcam_BCC_PAT_46_881_939.png"
+    },
+    {
+      "true_class": "MEL",
+      "image_name": "PAT_680_1289_182.png",
+      "image_path": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\sample_images\\MEL\\PAT_680_1289_182.png",
+      "original_dimensions": [
+        1018,
+        1018
+      ],
+      "original_mode": "RGBA",
+      "model_version": "DermAI-EfficientNetB0-v1",
+      "predicted_class": "MEL",
+      "confidence_percent": 92.89,
+      "top_3_predictions": [
+        {
+          "rank": 1,
+          "class_name": "MEL",
+          "score": 0.9289,
+          "percentage": 92.89
+        },
+        {
+          "rank": 2,
+          "class_name": "NEV",
+          "score": 0.0259,
+          "percentage": 2.59
+        },
+        {
+          "rank": 3,
+          "class_name": "BCC",
+          "score": 0.0174,
+          "percentage": 1.74
+        }
+      ],
+      "gradcam_target_layer": "efficientnetb0/top_activation (final Conv2D+BN+Swish feature map, 7x7x1280)",
+      "cam_max_raw": 0.460532,
+      "is_blank_cam": false,
+      "output_figure": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\reports\\gradcam\\gradcam_MEL_PAT_680_1289_182.png"
+    },
+    {
+      "true_class": "NEV",
+      "image_name": "PAT_1453_1567_250.png",
+      "image_path": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\sample_images\\NEV\\PAT_1453_1567_250.png",
+      "original_dimensions": [
+        334,
+        334
+      ],
+      "original_mode": "RGB",
+      "model_version": "DermAI-EfficientNetB0-v1",
+      "predicted_class": "NEV",
+      "confidence_percent": 33.92,
+      "top_3_predictions": [
+        {
+          "rank": 1,
+          "class_name": "NEV",
+          "score": 0.3392,
+          "percentage": 33.92
+        },
+        {
+          "rank": 2,
+          "class_name": "SEK",
+          "score": 0.2429,
+          "percentage": 24.29
+        },
+        {
+          "rank": 3,
+          "class_name": "ACK",
+          "score": 0.2199,
+          "percentage": 21.99
+        }
+      ],
+      "gradcam_target_layer": "efficientnetb0/top_activation (final Conv2D+BN+Swish feature map, 7x7x1280)",
+      "cam_max_raw": 0.064576,
+      "is_blank_cam": false,
+      "output_figure": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\reports\\gradcam\\gradcam_NEV_PAT_1453_1567_250.png"
+    },
+    {
+      "true_class": "SCC",
+      "image_name": "PAT_183_283_495.png",
+      "image_path": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\sample_images\\SCC\\PAT_183_283_495.png",
+      "original_dimensions": [
+        270,
+        270
+      ],
+      "original_mode": "RGBA",
+      "model_version": "DermAI-EfficientNetB0-v1",
+      "predicted_class": "SCC",
+      "confidence_percent": 42.22,
+      "top_3_predictions": [
+        {
+          "rank": 1,
+          "class_name": "SCC",
+          "score": 0.4222,
+          "percentage": 42.22
+        },
+        {
+          "rank": 2,
+          "class_name": "ACK",
+          "score": 0.2234,
+          "percentage": 22.34
+        },
+        {
+          "rank": 3,
+          "class_name": "SEK",
+          "score": 0.1426,
+          "percentage": 14.26
+        }
+      ],
+      "gradcam_target_layer": "efficientnetb0/top_activation (final Conv2D+BN+Swish feature map, 7x7x1280)",
+      "cam_max_raw": 0.05359,
+      "is_blank_cam": false,
+      "output_figure": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\reports\\gradcam\\gradcam_SCC_PAT_183_283_495.png"
+    },
+    {
+      "true_class": "SEK",
+      "image_name": "PAT_1549_1882_230.png",
+      "image_path": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\sample_images\\SEK\\PAT_1549_1882_230.png",
+      "original_dimensions": [
+        499,
+        499
+      ],
+      "original_mode": "RGBA",
+      "model_version": "DermAI-EfficientNetB0-v1",
+      "predicted_class": "SEK",
+      "confidence_percent": 71.32,
+      "top_3_predictions": [
+        {
+          "rank": 1,
+          "class_name": "SEK",
+          "score": 0.7132,
+          "percentage": 71.32
+        },
+        {
+          "rank": 2,
+          "class_name": "ACK",
+          "score": 0.1149,
+          "percentage": 11.49
+        },
+        {
+          "rank": 3,
+          "class_name": "BCC",
+          "score": 0.0747,
+          "percentage": 7.47
+        }
+      ],
+      "gradcam_target_layer": "efficientnetb0/top_activation (final Conv2D+BN+Swish feature map, 7x7x1280)",
+      "cam_max_raw": 0.100209,
+      "is_blank_cam": false,
+      "output_figure": "C:\\Users\\Win10\\Desktop\\INFOSYS\\DermAI_Backend\\reports\\gradcam\\gradcam_SEK_PAT_1549_1882_230.png"
+    }
+  ]
+}

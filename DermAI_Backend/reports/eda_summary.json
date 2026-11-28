@@ -1,0 +1,230 @@
+{
+  "dataset_root": "E:\\infosys\\zr7vgbcyr2-1",
+  "total_metadata_rows": 2298,
+  "matched_images": 2298,
+  "missing_values": {
+    "patient_id": 0,
+    "lesion_id": 0,
+    "smoke": 804,
+    "drink": 804,
+    "background_father": 818,
+    "background_mother": 822,
+    "age": 0,
+    "pesticide": 804,
+    "gender": 804,
+    "skin_cancer_history": 804,
+    "cancer_history": 804,
+    "has_piped_water": 804,
+    "has_sewage_system": 804,
+    "fitspatrick": 804,
+    "region": 0,
+    "diameter_1": 804,
+    "diameter_2": 804,
+    "diagnostic": 0,
+    "itch": 0,
+    "grew": 0,
+    "hurt": 0,
+    "changed": 0,
+    "bleed": 0,
+    "elevation": 0,
+    "img_id": 0,
+    "biopsed": 0,
+    "image_path": 0
+  },
+  "class_distribution": [
+    {
+      "class": "BCC",
+      "count": 845,
+      "percentage": 36.77,
+      "unique_patients": 513,
+      "biopsed_count": 845,
+      "biopsed_pct": 100.0
+    },
+    {
+      "class": "ACK",
+      "count": 730,
+      "percentage": 31.77,
+      "unique_patients": 525,
+      "biopsed_count": 178,
+      "biopsed_pct": 24.4
+    },
+    {
+      "class": "NEV",
+      "count": 244,
+      "percentage": 10.62,
+      "unique_patients": 185,
+      "biopsed_count": 60,
+      "biopsed_pct": 24.6
+    },
+    {
+      "class": "SEK",
+      "count": 235,
+      "percentage": 10.23,
+      "unique_patients": 176,
+      "biopsed_count": 15,
+      "biopsed_pct": 6.4
+    },
+    {
+      "class": "SCC",
+      "count": 192,
+      "percentage": 8.36,
+      "unique_patients": 133,
+      "biopsed_count": 192,
+      "biopsed_pct": 100.0
+    },
+    {
+      "class": "MEL",
+      "count": 52,
+      "percentage": 2.26,
+      "unique_patients": 36,
+      "biopsed_count": 52,
+      "biopsed_pct": 100.0
+    }
+  ],
+  "patient_level_splits": {
+    "seed": 42,
+    "method": "GroupShuffleSplit on patient_id (80/20 train-test, then 85/15 fit-val)",
+    "fit": {
+      "images": 1579,
+      "patients": 933,
+      "counts": {
+        "BCC": 574,
+        "ACK": 520,
+        "NEV": 164,
+        "SEK": 156,
+        "SCC": 130,
+        "MEL": 35
+      }
+    },
+    "val": {
+      "images": 258,
+      "patients": 165,
+      "counts": {
+        "BCC": 97,
+        "ACK": 83,
+        "NEV": 31,
+        "SEK": 24,
+        "SCC": 13,
+        "MEL": 10
+      }
+    },
+    "test": {
+      "images": 461,
+      "patients": 275,
+      "counts": {
+        "BCC": 174,
+        "ACK": 127,
+        "SEK": 55,
+        "NEV": 49,
+        "SCC": 49,
+        "MEL": 7
+      }
+    },
+    "patient_overlap_fit_val": 0,
+    "patient_overlap_fit_test": 0,
+    "patient_overlap_val_test": 0
+  },
+  "image_quality_audit": {
+    "total_audited": 2298,
+    "corrupt_files": [],
+    "formats": {
+      "PNG": 2298
+    },
+    "color_modes": {
+      "RGB": 858,
+      "RGBA": 1440
+    },
+    "exif_non_default_orientation_count": 0,
+    "exact_md5_duplicate_pairs": 15,
+    "cross_split_md5_duplicates": [],
+    "width_stats": {
+      "min": 147,
+      "median": 774.0,
+      "max": 3474
+    },
+    "height_stats": {
+      "min": 147,
+      "median": 774.0,
+      "max": 3476
+    },
+    "blur_laplacian_stats": {
+      "min": 3.48,
+      "p10": 16.69,
+      "median": 52.73,
+      "mean": 129.87,
+      "max": 3286.34
+    },
+    "brightness_stats": {
+      "min": 67.21,
+      "p10": 114.14,
+      "median": 142.15,
+      "mean": 142.39,
+      "p90": 170.94,
+      "max": 219.47
+    },
+    "contrast_std_stats": {
+      "min": 5.58,
+      "median": 23.97,
+      "mean": 25.24,
+      "max": 64.37
+    },
+    "provisional_config_used": {
+      "max_file_mb": 10,
+      "min_width": 224,
+      "min_height": 224,
+      "blur_poor_below": 50,
+      "brightness_poor_below": 40,
+      "brightness_poor_above": 215,
+      "extreme_fraction_warn": 0.5,
+      "dark_pixel_max": 10,
+      "bright_pixel_min": 245
+    },
+    "provisional_status_counts": {
+      "good_quality": 1173,
+      "acceptable_quality": 0,
+      "poor_quality": 1115,
+      "invalid": 10
+    },
+    "provisional_issue_counts": {
+      "possible_blur": 1100,
+      "possible_overexposure": 3,
+      "low_resolution": 15
+    }
+  },
+  "lesion_localization_audit": {
+    "metadata_columns": [
+      "patient_id",
+      "lesion_id",
+      "smoke",
+      "drink",
+      "background_father",
+      "background_mother",
+      "age",
+      "pesticide",
+      "gender",
+      "skin_cancer_history",
+      "cancer_history",
+      "has_piped_water",
+      "has_sewage_system",
+      "fitspatrick",
+      "region",
+      "diameter_1",
+      "diameter_2",
+      "diagnostic",
+      "itch",
+      "grew",
+      "hurt",
+      "changed",
+      "bleed",
+      "elevation",
+      "img_id",
+      "biopsed"
+    ],
+    "localization_columns_found": [],
+    "mask_or_annotation_files_found": [],
+    "has_bounding_boxes": false,
+    "has_segmentation_masks": false,
+    "audit_conclusion": "BLOCKED_BY_MISSING_ANNOTATIONS: PAD-UFES-20 provides image-level diagnostic labels and clinical lesion diameters (diameter_1, diameter_2 in mm) only. No bounding boxes or pixel-level segmentation masks exist in the dataset.",
+    "recommended_alternative": "Use Grad-CAM spatial saliency overlays on the trained classifier for exploratory visual attribution (explicitly labeled as non-segmentation), and use ISIC 2018 Task 1 / HAM10000 segmentation masks if supervised lesion segmentation is approved in a later milestone."
+  }
+}

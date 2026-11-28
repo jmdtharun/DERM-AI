@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments & secrets
+.env
+.env.local
+venv/
+.venv/
+
+# Node dependencies and build
+node_modules/
+dist/
+
+# SQLite databases & temp uploads
+*.db
+*.sqlite3
+DermAI_Backend/dermai.db
+DermAI_Backend/uploads/*
+!DermAI_Backend/uploads/.gitkeep
+
+# Large archives and backups (exceeds GitHub limits)
+*.zip
+*.tar.gz
+*.rar
+DermAI_v1.0_Stable_Release.zip
+
+# OS artifacts
+Thumbs.db
+.DS_Store

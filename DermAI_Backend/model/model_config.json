@@ -1,0 +1,62 @@
+{
+  "model_version": "DermAI-EfficientNetB0-v1",
+  "framework": "tensorflow.keras",
+  "architecture": "EfficientNetB0 (ImageNet pretrained backbone + GlobalAveragePooling2D + Dropout(0.30) + Dense(6, softmax))",
+  "checkpoint_file": "dermai_skin_model.keras",
+  "labels_file": "labels.json",
+  "gradcam_target_layer": "efficientnetb0 (final conv feature map: top_activation / top_conv, 7x7x1280)",
+  "input_specification": {
+    "height": 224,
+    "width": 224,
+    "channels": 3,
+    "color_order": "RGB",
+    "dtype": "float32",
+    "value_range": "[0.0, 255.0] (EfficientNetB0 applies internal rescaling layer)",
+    "exif_orientation": "Applied via PIL.ImageOps.exif_transpose before resize",
+    "resize_interpolation": "BILINEAR"
+  },
+  "class_to_index": {
+    "ACK": 0,
+    "BCC": 1,
+    "MEL": 2,
+    "NEV": 3,
+    "SCC": 4,
+    "SEK": 5
+  },
+  "index_to_class": {
+    "0": "ACK",
+    "1": "BCC",
+    "2": "MEL",
+    "3": "NEV",
+    "4": "SCC",
+    "5": "SEK"
+  },
+  "training_configuration_from_notebook": {
+    "notebook": "model/DermAI_Train_Model_Fixed.ipynb",
+    "dataset": "PAD-UFES-20",
+    "split_strategy": "Patient-level GroupShuffleSplit (seed=42, 80/20 train-test, 85/15 fit-val)",
+    "batch_size": 32,
+    "loss": "sparse_categorical_crossentropy",
+    "class_weighting": "sklearn balanced class weights",
+    "stage_1_head": {
+      "epochs": 8,
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "backbone_frozen": true
+    },
+    "stage_2_finetune": {
+      "epochs": 5,
+      "optimizer": "Adam",
+      "learning_rate": 0.00001,
+      "unfrozen_layers": "Last 30 non-BatchNormalization layers of EfficientNetB0"
+    },
+    "callbacks": [
+      "ModelCheckpoint(monitor='val_loss', save_best_only=True)",
+      "EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True)",
+      "ReduceLROnPlateau(monitor='val_loss', factor=0.3, patience=2)"
+    ],
+    "colab_training_history_logs": "Not recorded locally (training_history.csv was not exported into local workspace)"
+  },
+  "disclaimer": "Experimental educational prototype only; not a medical diagnosis."
+}
+

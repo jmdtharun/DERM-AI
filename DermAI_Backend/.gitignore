@@ -1,0 +1,15 @@
+# Secrets and local data
+.env
+dermai.db
+uploads/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Test scripts and temporary files
+test_upload.py
+test_get_case.py
+*.log

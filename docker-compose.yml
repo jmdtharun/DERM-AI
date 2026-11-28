@@ -1,0 +1,49 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./DermAI_Backend
+      dockerfile: Dockerfile
+    container_name: dermai-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - APP_ENV=production
+      - API_PORT=8000
+      - DATABASE_PATH=/app/dermai.db
+      - UPLOAD_DIR=/app/uploads
+      - REPORT_DIR=/app/reports
+      - MODEL_PATH=/app/model/efficientnetb0_best.keras
+    volumes:
+      - ./DermAI_Backend/dermai.db:/app/dermai.db
+      - ./DermAI_Backend/uploads:/app/uploads
+      - ./DermAI_Backend/reports:/app/reports
+      - ./DermAI_Backend/model:/app/model:ro
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./DermAI_Frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=/api
+    container_name: dermai-frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  backend_uploads:
+  backend_reports:
+

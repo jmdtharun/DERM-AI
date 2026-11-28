@@ -1,0 +1,319 @@
+{
+  "dataset_label_and_annotation_audit": {
+    "total_rows": 2298,
+    "all_columns": [
+      "patient_id",
+      "lesion_id",
+      "smoke",
+      "drink",
+      "background_father",
+      "background_mother",
+      "age",
+      "pesticide",
+      "gender",
+      "skin_cancer_history",
+      "cancer_history",
+      "has_piped_water",
+      "has_sewage_system",
+      "fitspatrick",
+      "region",
+      "diameter_1",
+      "diameter_2",
+      "diagnostic",
+      "itch",
+      "grew",
+      "hurt",
+      "changed",
+      "bleed",
+      "elevation",
+      "img_id",
+      "biopsed"
+    ],
+    "severity_stage_outcome_urgency_columns_found": [],
+    "has_severity_grades": false,
+    "has_disease_stages": false,
+    "has_clinical_outcomes": false,
+    "has_urgency_labels": false,
+    "available_clinical_annotations": {
+      "diagnostic": "6 lesion class names (ACK, BCC, MEL, NEV, SCC, SEK)",
+      "biopsed": "Boolean whether histopathology biopsy was performed",
+      "diameter_1_diameter_2": "Lesion size in mm (missing in 804/2298 rows)",
+      "symptoms": "Self-reported itch, grew, hurt, changed, bleed, elevation (True/False/UNK)",
+      "demographics_and_site": "age, region, fitspatrick (804 missing), gender (804 missing)"
+    },
+    "per_class_clinical_summary": {
+      "ACK": {
+        "count": 730,
+        "biopsed_pct": 24.4,
+        "diameter_1_median_mm": 10.0,
+        "symptom_true_pct": {
+          "itch": 78.1,
+          "grew": 18.4,
+          "hurt": 6.6,
+          "changed": 4.1,
+          "bleed": 12.2,
+          "elevation": 28.2
+        }
+      },
+      "BCC": {
+        "count": 845,
+        "biopsed_pct": 100.0,
+        "diameter_1_median_mm": 10.0,
+        "symptom_true_pct": {
+          "itch": 76.2,
+          "grew": 50.8,
+          "hurt": 35.6,
+          "changed": 9.7,
+          "bleed": 54.0,
+          "elevation": 85.4
+        }
+      },
+      "MEL": {
+        "count": 52,
+        "biopsed_pct": 100.0,
+        "diameter_1_median_mm": 13.5,
+        "symptom_true_pct": {
+          "itch": 17.3,
+          "grew": 71.2,
+          "hurt": 0.0,
+          "changed": 65.4,
+          "bleed": 0.0,
+          "elevation": 26.9
+        }
+      },
+      "NEV": {
+        "count": 244,
+        "biopsed_pct": 24.6,
+        "diameter_1_median_mm": 7.0,
+        "symptom_true_pct": {
+          "itch": 9.0,
+          "grew": 56.1,
+          "hurt": 1.6,
+          "changed": 8.6,
+          "bleed": 0.8,
+          "elevation": 64.8
+        }
+      },
+      "SCC": {
+        "count": 192,
+        "biopsed_pct": 100.0,
+        "diameter_1_median_mm": 10.0,
+        "symptom_true_pct": {
+          "itch": 76.6,
+          "grew": 40.1,
+          "hurt": 21.9,
+          "changed": 14.6,
+          "bleed": 31.2,
+          "elevation": 78.1
+        }
+      },
+      "SEK": {
+        "count": 235,
+        "biopsed_pct": 6.4,
+        "diameter_1_median_mm": 8.0,
+        "symptom_true_pct": {
+          "itch": 26.8,
+          "grew": 47.2,
+          "hurt": 0.9,
+          "changed": 3.0,
+          "bleed": 3.0,
+          "elevation": 77.9
+        }
+      }
+    }
+  },
+  "confidence_reliability_evaluation": {
+    "test_count": 461,
+    "overall_accuracy": 0.5293,
+    "mean_confidence_correct": 0.6105,
+    "mean_confidence_incorrect": 0.4896,
+    "confidence_tiers": [
+      {
+        "tier": "Low (<0.40)",
+        "count": 92,
+        "pct_of_test": 19.96,
+        "empirical_accuracy": 0.3913,
+        "incorrect_count": 56
+      },
+      {
+        "tier": "Moderate (0.40-0.60)",
+        "count": 198,
+        "pct_of_test": 42.95,
+        "empirical_accuracy": 0.4192,
+        "incorrect_count": 115
+      },
+      {
+        "tier": "High (0.60-0.80)",
+        "count": 124,
+        "pct_of_test": 26.9,
+        "empirical_accuracy": 0.6855,
+        "incorrect_count": 39
+      },
+      {
+        "tier": "Very High (>=0.80)",
+        "count": 47,
+        "pct_of_test": 10.2,
+        "empirical_accuracy": 0.8511,
+        "incorrect_count": 7
+      }
+    ],
+    "confidently_incorrect_count_ge_075": 9,
+    "confidently_incorrect_count_ge_080": 7,
+    "confidently_incorrect_examples": [
+      {
+        "img_id": "PAT_682_1292_978.png",
+        "true_class": "BCC",
+        "predicted_class": "NEV",
+        "confidence": 0.9243,
+        "runner_up": "BCC (0.0239)"
+      },
+      {
+        "img_id": "PAT_181_281_54.png",
+        "true_class": "BCC",
+        "predicted_class": "SCC",
+        "confidence": 0.8863,
+        "runner_up": "BCC (0.0583)"
+      },
+      {
+        "img_id": "PAT_834_1574_276.png",
+        "true_class": "SCC",
+        "predicted_class": "ACK",
+        "confidence": 0.8492,
+        "runner_up": "BCC (0.0769)"
+      },
+      {
+        "img_id": "PAT_967_1827_247.png",
+        "true_class": "BCC",
+        "predicted_class": "ACK",
+        "confidence": 0.8451,
+        "runner_up": "SCC (0.0864)"
+      },
+      {
+        "img_id": "PAT_849_1613_824.png",
+        "true_class": "ACK",
+        "predicted_class": "NEV",
+        "confidence": 0.84,
+        "runner_up": "BCC (0.0795)"
+      },
+      {
+        "img_id": "PAT_191_293_391.png",
+        "true_class": "BCC",
+        "predicted_class": "SCC",
+        "confidence": 0.8334,
+        "runner_up": "BCC (0.0715)"
+      },
+      {
+        "img_id": "PAT_963_1817_593.png",
+        "true_class": "SCC",
+        "predicted_class": "BCC",
+        "confidence": 0.8332,
+        "runner_up": "SCC (0.1530)"
+      },
+      {
+        "img_id": "PAT_834_1572_430.png",
+        "true_class": "SCC",
+        "predicted_class": "ACK",
+        "confidence": 0.78,
+        "runner_up": "BCC (0.1193)"
+      },
+      {
+        "img_id": "PAT_873_1661_178.png",
+        "true_class": "ACK",
+        "predicted_class": "NEV",
+        "confidence": 0.7741,
+        "runner_up": "MEL (0.1019)"
+      }
+    ],
+    "ambiguous_margin_lt_005_count": 48,
+    "ambiguous_margin_lt_005_accuracy": 0.375,
+    "ambiguous_margin_lt_010_count": 91,
+    "ambiguous_margin_lt_010_accuracy": 0.3956,
+    "ambiguous_examples": [
+      {
+        "img_id": "PAT_369_755_733.png",
+        "true_class": "SCC",
+        "top_1": "ACK (0.2909)",
+        "top_2": "SCC (0.2891)",
+        "margin": 0.0018,
+        "was_correct": false
+      },
+      {
+        "img_id": "PAT_2090_4532_178.png",
+        "true_class": "ACK",
+        "top_1": "SCC (0.2526)",
+        "top_2": "BCC (0.2462)",
+        "margin": 0.0064,
+        "was_correct": false
+      },
+      {
+        "img_id": "PAT_1648_2902_292.png",
+        "true_class": "NEV",
+        "top_1": "SCC (0.3455)",
+        "top_2": "SEK (0.3363)",
+        "margin": 0.0092,
+        "was_correct": false
+      },
+      {
+        "img_id": "PAT_46_881_939.png",
+        "true_class": "BCC",
+        "top_1": "BCC (0.3673)",
+        "top_2": "ACK (0.3568)",
+        "margin": 0.0105,
+        "was_correct": true
+      },
+      {
+        "img_id": "PAT_34_47_108.png",
+        "true_class": "BCC",
+        "top_1": "SEK (0.2760)",
+        "top_2": "SCC (0.2652)",
+        "margin": 0.0107,
+        "was_correct": false
+      },
+      {
+        "img_id": "PAT_380_773_362.png",
+        "true_class": "BCC",
+        "top_1": "BCC (0.3495)",
+        "top_2": "ACK (0.3385)",
+        "margin": 0.0111,
+        "was_correct": true
+      },
+      {
+        "img_id": "PAT_2088_4523_400.png",
+        "true_class": "NEV",
+        "top_1": "SEK (0.3103)",
+        "top_2": "NEV (0.2990)",
+        "margin": 0.0113,
+        "was_correct": false
+      },
+      {
+        "img_id": "PAT_1570_2472_418.png",
+        "true_class": "NEV",
+        "top_1": "NEV (0.2854)",
+        "top_2": "SEK (0.2735)",
+        "margin": 0.0118,
+        "was_correct": true
+      },
+      {
+        "img_id": "PAT_505_3200_856.png",
+        "true_class": "ACK",
+        "top_1": "NEV (0.2583)",
+        "top_2": "SEK (0.2448)",
+        "margin": 0.0135,
+        "was_correct": false
+      },
+      {
+        "img_id": "PAT_168_260_654.png",
+        "true_class": "BCC",
+        "top_1": "NEV (0.3418)",
+        "top_2": "SEK (0.3271)",
+        "margin": 0.0147,
+        "was_correct": false
+      }
+    ]
+  },
+  "feasibility_conclusion": {
+    "severity_classification_feasible": false,
+    "urgency_classification_feasible": false,
+    "summary": "NOT FEASIBLE WITH CURRENT DATASET: PAD-UFES-20 contains diagnostic class names (ACK, BCC, MEL, NEV, SCC, SEK), biopsy boolean, symptom flags, and lesion diameters, but lacks clinical severity grades, cancer staging (Breslow/TNM), patient outcomes, or clinician urgency labels. Disease class alone and softmax confidence cannot substitute for clinical severity."
+  }
+}
